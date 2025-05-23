@@ -1,2 +1,5 @@
 dataset/
 face_env/
+static/
+encodings.pickle
+

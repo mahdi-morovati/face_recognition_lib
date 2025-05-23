@@ -1,0 +1,18 @@
+<!-- templates/result.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>نتیجه تشخیص</title>
+</head>
+<body>
+  <h1>نتایج:</h1>
+  <ul>
+    {% for name in names %}
+      <li>{{ name }}</li>
+    {% endfor %}
+  </ul>
+  <img src="{{ url_for('static', filename=result_image.split('static/')[1]) }}" alt="result image">
+  <br><a href="/">بازگشت</a>
+</body>
+</html>
