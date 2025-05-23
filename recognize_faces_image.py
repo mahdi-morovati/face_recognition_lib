@@ -9,7 +9,7 @@ with open("encodings.pickle", "rb") as f:
     data = pickle.load(f)
 
 # بارگذاری عکس تست
-image_path = "test.jpg"  # این مسیر رو به عکس مورد نظرت تغییر بده
+image_path = ".\dataset\Mahdi_Morovati\Mahdi_Morovati_0001.jpg"  # این مسیر رو به عکس مورد نظرت تغییر بده
 image = cv2.imread(image_path)
 rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
