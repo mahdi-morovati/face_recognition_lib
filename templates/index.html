@@ -1,36 +1,169 @@
 <!-- templates/index.html -->
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/css/bootstrap.min.css">
-  <title>سیستم تشخیص چهره</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>سیستم هوشمند تشخیص چهره | FaceID</title>
+  <style>
+    :root {
+      --primary-color: #4e73df;
+      --secondary-color: #f8f9fc;
+      --accent-color: #2e59d9;
+    }
+    body {
+      background: linear-gradient(135deg, #f8f9fc 0%, #e9ecef 100%);
+      min-height: 100vh;
+    }
+    .hero-section {
+      background: url('https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+      background-size: cover;
+      height: 300px;
+      position: relative;
+      border-radius: 0 0 20px 20px;
+      overflow: hidden;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+    .upload-card {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+      background: white;
+    }
+    /*
+    .upload-card:hover {
+      transform: translateY(-5px);
+    }
+    */
+    .btn-primary {
+      background-color: var(--primary-color);
+      border: none;
+      padding: 10px 25px;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-color);
+    }
+    .feature-icon {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+    .file-upload {
+      border: 2px dashed #ddd;
+      border-radius: 10px;
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .file-upload:hover {
+      border-color: var(--primary-color);
+      background: rgba(78, 115, 223, 0.05);
+    }
+    .file-upload input[type="file"] {
+      display: none;
+    }
+  </style>
 </head>
-<body class="bg-light">
-  <nav class="navbar navbar-dark bg-dark">
-    <span class="navbar-brand">سیستم تشخیص چهره</span>
-  </nav>
+<body>
 
-  <div class="container mt-5">
-    <h1 class="mb-4">آپلود تصویر برای تشخیص چهره</h1>
-
-    <div class="card p-4 shadow">
-      <form action="/upload" method="post" enctype="multipart/form-data">
-        <div class="form-group">
-          <label for="file">انتخاب تصویر</label>
-          <input id="file" name="file" type="file" class="form-control-file" accept="image/*" required>
-        </div>
-        <button type="submit" class="btn btn-primary mr-2">شروع تشخیص</button>
-        <a href="/open_webcam" class="btn btn-info">باز کردن دوربین</a>
-      </form>
-    </div>
-
-    <div class=" mt-4">
-      <p>این برنامه از طریق تکنولوژی تشخیص چهره امکان شناسایی افراد را دارد. برای استفاده، ابتدا تصویر مورد نظر را آپلود کنید.</p>
+  <!-- بخش هیرو -->
+  <div class="hero-section d-flex align-items-center justify-content-center text-white">
+    <div class="hero-content text-center">
+      <h1 class="display-4 fw-bold mb-4">سیستم هوشمند تشخیص چهره</h1>
+      <p class="lead">تکنولوژی پیشرفته تشخیص و شناسایی چهره با دقت بالا</p>
     </div>
   </div>
 
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- بخش اصلی -->
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="upload-card p-5 mb-5">
+          <h2 class="text-center mb-4">آپلود تصویر برای تشخیص چهره</h2>
+          
+          <form action="/upload" method="post" enctype="multipart/form-data">
+            <div class="file-upload mb-4">
+              <i class="fas fa-cloud-upload-alt fa-3x mb-3 text-muted"></i>
+              <h5>تصویر خود را اینجا رها کنید یا کلیک کنید</h5>
+              <p class="text-muted">فرمت‌های مجاز: JPG, PNG, JPEG</p>
+              <input id="file" name="file" type="file" class="form-control-file" accept="image/*" required>
+              <label for="file" class="btn btn-outline-primary mt-3">انتخاب فایل</label>
+            </div>
+            
+            <div class="d-flex justify-content-center gap-3">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-search me-2"></i> شروع تشخیص
+              </button>
+              <a href="/open_webcam" class="btn btn-outline-primary">
+                <i class="fas fa-camera me-2"></i> باز کردن دوربین
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- امکانات -->
+    <div id="features" class="row text-center my-5 py-5">
+      <div class="col-md-4 mb-4">
+        <div class="feature-icon">
+          <i class="fas fa-bolt"></i>
+        </div>
+        <h3>سریع و دقیق</h3>
+        <p class="text-muted">تشخیص چهره در کمتر از چند ثانیه با دقت فوق‌العاده</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="feature-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3>امنیت بالا</h3>
+        <p class="text-muted">اطلاعات شما به صورت کاملا محرمانه پردازش می‌شود</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="feature-icon">
+          <i class="fas fa-brain"></i>
+        </div>
+        <h3>هوش مصنوعی</h3>
+        <p class="text-muted">با استفاده از آخرین تکنولوژی‌های یادگیری ماشین</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- فوتر -->
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center">
+      <p>تمامی حقوق محفوظ است © 1404</p>
+      <div class="social-icons mt-3">
+        <a href="t.me/md_71" class="text-white mx-2"><i class="fab fa-telegram fa-lg"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // نمایش نام فایل انتخاب شده
+    document.getElementById('file').addEventListener('change', function(e) {
+      const fileName = e.target.files[0]?.name || 'هیچ فایلی انتخاب نشده';
+      document.querySelector('.file-upload h5').textContent = fileName;
+    });
+  </script>
 </body>
 </html>

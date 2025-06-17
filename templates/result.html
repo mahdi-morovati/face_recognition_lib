@@ -1,37 +1,121 @@
+<!-- templates/result.html -->
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/css/bootstrap.min.css">
-  <title>نتیجه تشخیص</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>نتایج تشخیص چهره | FaceID</title>
+  <style>
+    :root {
+      --primary-color: #4e73df;
+      --secondary-color: #f8f9fc;
+      --accent-color: #2e59d9;
+    }
+    body {
+      background: linear-gradient(135deg, #f8f9fc 0%, #e9ecef 100%);
+      min-height: 100vh;
+    }
+    .result-card {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      background: white;
+      padding: 2rem;
+    }
+    .face-item {
+      border-left: 4px solid var(--primary-color);
+      transition: all 0.3s;
+    }
+    .face-item:hover {
+      transform: translateX(5px);
+      background-color: rgba(78, 115, 223, 0.05);
+    }
+    .result-image {
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border: 1px solid #eee;
+      max-height: 70vh;
+      object-fit: contain;
+    }
+    .btn-primary {
+      background-color: var(--primary-color);
+      border: none;
+      padding: 10px 25px;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+  </style>
 </head>
-<body class="bg-light">
-  <nav class="navbar navbar-dark bg-dark">
-    <span class="navbar-brand">سیستم تشخیص چهره</span>
-  </nav>
+<body>
 
-  <div class="container mt-4">
-    <h1>نتایج تشخیص</h1>
-
-    {% if names|length == 0 %}
-      <div class="alert alert-warning">هیچ چهره‌ای تشخیص داده نشد.</div>
-    {% else %}
-      <ul class="list-group">
-        {% for name in names %}
-          <li class="list-group-item">
-            <strong>{{ name }}</strong> شناسایی شد.
-          </li>
-        {% endfor %}
-      </ul>
-    {% endif %}
-
-    <img src="{{ url_for('static', filename=result_image.split('static/')[1]) }}"
-      alt="result image" class="img-fluid mt-4 rounded shadow" style="height: 66vh;">
-    <br>
-    <a class="btn btn-primary mt-4" href="/">برگشت</a>
+  <!-- بخش اصلی -->
+  <div class="container my-5">
+    <div class="result-card mb-5">
+      <div class="row">
+        <div class="col-md-6">
+          <h1 class="mb-4">
+            <i class="fas fa-clipboard-list text-primary me-2"></i>
+            نتایج تشخیص چهره
+          </h1>
+          
+          {% if names|length == 0 %}
+            <div class="alert alert-warning d-flex align-items-center">
+              <i class="fas fa-exclamation-triangle me-2"></i>
+              هیچ چهره‌ای تشخیص داده نشد.
+            </div>
+          {% else %}
+            <div class="list-group">
+              {% for name in names %}
+                <div class="list-group-item face-item mb-2 d-flex align-items-center">
+                  <div class="me-3">
+                    <i class="fas fa-user-circle fa-2x text-primary"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-1">{{ name }}</h5>
+                    <small class="text-muted">شناسایی شد</small>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+          
+          <div class="mt-4">
+            <a class="btn btn-primary" href="/">
+              <i class="fas fa-arrow-right me-2"></i> بازگشت به صفحه اصلی
+            </a>
+          </div>
+        </div>
+        
+        <div class="col-md-6 mt-4 mt-md-0">
+          <div class="d-flex justify-content-center align-items-center h-100">
+            <img src="{{ url_for('static', filename=result_image.split('static/')[1]) }}"
+              alt="تصویر نتیجه تشخیص" class="img-fluid result-image">
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- اطلاعات تکمیلی -->
+    <div class="alert alert-info">
+      <div class="d-flex align-items-center">
+        <i class="fas fa-info-circle fa-2x me-3"></i>
+        <div>
+          <h5>اطلاعات تشخیص</h5>
+          <p class="mb-0">سیستم ما از الگوریتم‌های پیشرفته یادگیری عمیق برای تشخیص چهره استفاده می‌کند.</p>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- فوتر -->
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center">
+      <p>تمامی حقوق محفوظ است © 1404</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
