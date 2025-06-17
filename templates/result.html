@@ -1,18 +1,37 @@
-<!-- templates/result.html -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa">
 <head>
   <meta charset="UTF-8">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/css/bootstrap.min.css">
   <title>نتیجه تشخیص</title>
 </head>
-<body>
-  <h1>نتایج:</h1>
-  <ul>
-    {% for name in names %}
-      <li>{{ name }}</li>
-    {% endfor %}
-  </ul>
-  <img src="{{ url_for('static', filename=result_image.split('static/')[1]) }}" alt="result image">
-  <br><a href="/">بازگشت</a>
+<body class="bg-light">
+  <nav class="navbar navbar-dark bg-dark">
+    <span class="navbar-brand">سیستم تشخیص چهره</span>
+  </nav>
+
+  <div class="container mt-4">
+    <h1>نتایج تشخیص</h1>
+
+    {% if names|length == 0 %}
+      <div class="alert alert-warning">هیچ چهره‌ای تشخیص داده نشد.</div>
+    {% else %}
+      <ul class="list-group">
+        {% for name in names %}
+          <li class="list-group-item">
+            <strong>{{ name }}</strong> شناسایی شد.
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <img src="{{ url_for('static', filename=result_image.split('static/')[1]) }}"
+      alt="result image" class="img-fluid mt-4 rounded shadow" style="height: 66vh;">
+    <br>
+    <a class="btn btn-primary mt-4" href="/">برگشت</a>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
