@@ -2,18 +2,16 @@
 import face_recognition
 import cv2
 import pyttsx3
-
-# خواندن چهره‌های از پیش ثبت‌شده
 import pickle
 
-
+# خواندن چهره‌های از پیش ثبت‌شده
 with open("encodings.pickle", "rb") as f:
     data = pickle.load(f)
 
 # تنظیم موتور صوت
 engine = pyttsx3.init()
 
-# استفاده از دوربین پیش‌فرض (DroidCam)
+# استفاده از دوربین پیش‌فرض (مثلاً DroidCam: معمولا شماره 1)
 cap = cv2.VideoCapture(1)
 
 print("DroidCam فعال شد")
@@ -48,7 +46,7 @@ while True:
         engine.runAndWait()
 
     # رسم کادر دور چهره
-    for((top, right, bottom, left), name) in zip(boxes, names):
+    for ((top, right, bottom, left), name) in zip(boxes, names):
         cv2.rectangle(frame, (left, top), (right, bottom), (0, 255, 0), 2)
         cv2.putText(frame, name, (left, top - 10), 
                     cv2.FONT_HERSHEY_SIMPLEX, 0.75, (0, 255, 0), 2)
